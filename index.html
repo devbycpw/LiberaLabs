@@ -4,13 +4,49 @@
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Liberal Tech | Solusi Digital Tepat untuk Bisnis Anda</title>
+    <title>Libera Labs | Solusi Digital Tepat untuk Bisnis Anda</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&amp;family=Playfair+Display:ital,wght@1,400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Playfair+Display:ital,wght@1,400&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
       rel="stylesheet"
     />
     <style>
+
+      @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+      }
+      .animate-float {
+        animation: float 6s ease-in-out infinite;
+      }
+      .animate-float-delayed {
+        animation: float 6s ease-in-out 3s infinite;
+      }
+      .reveal-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+      }
+      .reveal-left {
+        opacity: 0;
+        transform: translateX(-30px);
+        transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+      }
+      .reveal-right {
+        opacity: 0;
+        transform: translateX(30px);
+        transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+      }
+      .reveal-scale {
+        opacity: 0;
+        transform: scale(0.9);
+        transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+      }
+      .revealed {
+        opacity: 1 !important;
+        transform: translate(0, 0) scale(1) !important;
+      }
+
       .material-symbols-outlined {
         font-variation-settings:
           "FILL" 0,
@@ -19,7 +55,7 @@
           "opsz" 24;
       }
       .glass-card {
-        background: #0b0b0f;
+        background: rgba(11, 11, 15, 0.5);
         border: 1px solid rgba(255, 255, 255, 0.06);
         backdrop-filter: blur(24px);
       }
@@ -73,6 +109,14 @@
       }
       .animate-marquee-right {
         animation: marquee-right 40s linear infinite;
+      }
+      @keyframes roadmap-glow-horizontal {
+        0% { transform: translateX(-100%); }
+        100% { transform: translateX(400%); }
+      }
+      @keyframes roadmap-glow-vertical {
+        0% { transform: translateY(-100%); }
+        100% { transform: translateY(400%); }
       }
       .marquee-container:hover .animate-marquee-left,
       .marquee-container:hover .animate-marquee-right {
@@ -196,13 +240,13 @@
               "card-padding": "24px",
             },
             fontFamily: {
-              "label-sm": ["Plus Jakarta Sans"],
-              "body-lg": ["Plus Jakarta Sans"],
-              "body-md": ["Plus Jakarta Sans"],
-              "h1-mobile": ["Plus Jakarta Sans"],
-              h1: ["Plus Jakarta Sans"],
+              "label-sm": ["Poppins"],
+              "body-lg": ["Poppins"],
+              "body-md": ["Poppins"],
+              "h1-mobile": ["Poppins"],
+              h1: ["Poppins"],
               "h1-accent": ["Playfair Display"],
-              h2: ["Plus Jakarta Sans"],
+              h2: ["Poppins"],
             },
             fontSize: {
               "label-sm": [
@@ -229,6 +273,16 @@
     </script>
   </head>
   <body class="bg-black text-on-surface font-body-md selection:bg-primary/30">
+            <!-- Ambient Background Gradients for Glassmorphism -->
+    <div class="fixed inset-0 w-full h-full overflow-hidden z-[-1] pointer-events-none">
+      <!-- Subtle Grid Overlay -->
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+      <!-- Glowing Orbs (Subtle) -->
+      <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-primary/10 blur-[140px]"></div>
+      <div class="absolute top-[30%] right-[-10%] w-[40vw] h-[60vw] rounded-full bg-indigo-600/10 blur-[140px]"></div>
+      <div class="absolute bottom-[-10%] left-[10%] w-[50vw] h-[50vw] rounded-full bg-purple-700/10 blur-[140px]"></div>
+    </div>
+
     <header class="fixed top-6 w-full z-50 flex justify-center px-4">
       <nav
         class="glass-card flex items-center justify-between gap-12 px-8 py-3 rounded-full border border-white/10 backdrop-blur-xl shadow-2xl max-w-fit"
@@ -236,7 +290,7 @@
         <a
           class="font-h1 text-body-lg font-bold text-on-surface tracking-tight"
           href="#"
-          >Liberal Tech</a
+          >Libera Labs</a
         >
         <div class="hidden md:flex items-center space-x-8">
           <a
@@ -268,8 +322,8 @@
       </nav>
     </header>
     <section
-      class="relative pt-48 pb-section-padding px-gutter overflow-hidden bg-black"
-    >
+ class="relative pt-48 pb-section-padding px-gutter overflow-hidden "
+ >
       <div
         class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-primary/10 blur-[120px] rounded-full pointer-events-none"
       ></div>
@@ -284,7 +338,7 @@
             >Tersedia slot untuk 2 bisnis bulan ini</span
           >
         </div>
-        <h1 class="font-h1 text-h1-mobile md:text-h1 max-w-4xl mx-auto mb-6">
+        <h1 class="font-h1 text-h1-mobile md:text-h1 max-w-4xl mx-auto mb-6 reveal-up">
           Solusi Digital
           <span class="font-h1-accent italic text-primary">Tepat</span> untuk
           Masalah Bisnis Anda
@@ -296,23 +350,25 @@
           digital yang presisi untuk mengubah kekacauan menjadi sistem yang
           efisien dan menguntungkan.
         </p>
-        <button
-          class="bg-ultraviolet text-white px-10 py-5 rounded-full font-label-sm text-label-sm glow-purple active:scale-95 transition-all flex items-center mx-auto space-x-3 group"
+        <a
+          href="#contact"
+          style="transition-delay: 0.2s"
+          class="bg-ultraviolet text-white px-10 py-5 rounded-full font-label-sm text-label-sm glow-purple active:scale-95 transition-all flex items-center mx-auto space-x-3 group w-max reveal-up"
         >
           <span>Konsultasikan Masalah Anda (Gratis)</span>
           <span
             class="material-symbols-outlined group-hover:translate-x-1 transition-transform"
             >arrow_forward</span
           >
-        </button>
+        </a>
       </div>
     </section>
-    <section class="py-section-padding px-gutter bg-black" id="layanan">
+    <section class="py-section-padding px-gutter " id="layanan">
       <div class="max-w-container-max mx-auto">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
           <!-- Penderitaan Owner -->
           <div class="glass-card p-card-padding rounded-[24px]">
-            <h3 class="font-h2 text-h2 mb-8 text-on-surface">
+            <h3 class="font-h2 text-h2 mb-8 text-on-surface reveal-up">
               Penderitaan Owner
             </h3>
             <div class="space-y-6">
@@ -364,15 +420,15 @@
               </div>
             </div>
           </div>
-          <!-- Solusi Liberal Tech -->
+          <!-- Solusi Libera Labs -->
           <div
             class="glass-card p-card-padding rounded-[24px] border-primary/20 relative overflow-hidden"
           >
             <div
               class="absolute inset-0 bg-primary/5 pointer-events-none"
             ></div>
-            <h3 class="font-h2 text-h2 mb-8 text-primary">
-              Solusi Liberal Tech
+            <h3 class="font-h2 text-h2 mb-8 text-primary reveal-up">
+              Solusi Libera Labs
             </h3>
             <div class="space-y-6">
               <div class="flex items-start space-x-4">
@@ -426,117 +482,181 @@
       </div>
     </section>
     <div class="section-divider"></div>
-    <!-- New Workflow Section: Bagaimana Kami Bekerja -->
-    <section class="py-section-padding px-gutter bg-black" id="workflow">
+        <!-- New Workflow Section: Bagaimana Kami Bekerja -->
+        <!-- New Workflow Section: Roadmap -->
+    <section class="py-section-padding px-gutter overflow-hidden" id="workflow">
       <div class="max-w-container-max mx-auto">
-        <div class="text-center mb-16">
-          <span
-            class="text-primary font-label-sm text-label-sm uppercase tracking-widest mb-4 block"
-            >Proses Kami</span
-          >
-          <h2 class="font-h2 text-h2">Bagaimana Kami Bekerja</h2>
+        <div class="text-center mb-24 reveal-up">
+          <span class="text-primary font-bold text-xs uppercase tracking-[0.2em] mb-4 block">Proses Kami</span>
+          <h2 class="font-h2 text-h2 md:text-5xl">Roadmap Pengembangan</h2>
         </div>
-        <div
-          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter relative"
-        >
-          <!-- Connector Line (Desktop) -->
-          <div
-            class="hidden lg:block absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent -translate-y-1/2 z-0"
-          ></div>
-          <!-- Phase 1 -->
-          <div
-            class="glass-card p-8 rounded-xl relative z-10 border-white/5 hover:border-primary/40 transition-colors group"
-          >
-            <div
-              class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform"
-            >
-              <span class="material-symbols-outlined" data-icon="forum"
-                >forum</span
-              >
-            </div>
-            <div
-              class="text-primary font-bold text-sm mb-2 uppercase tracking-tighter"
-            >
-              Phase 1
-            </div>
-            <h4 class="font-bold text-xl mb-4 text-white">Discussion</h4>
-            <p class="text-on-surface-variant text-sm">
-              Berdiskusi mendalam untuk memahami akar masalah bisnis Anda
-              (Solving Problem).
-            </p>
+
+                <!-- Desktop Timeline -->
+        <div class="hidden lg:block relative mt-32 mb-16">
+          <!-- The Glowing Horizontal Line -->
+          <div class="absolute top-1/2 -left-[50vw] w-[200vw] h-[2px] bg-white/10 -translate-y-1/2 z-0">
+             <!-- Animated glow -->
+             <div class="absolute top-0 left-0 w-1/4 h-full bg-gradient-to-r from-transparent via-primary to-transparent animate-[roadmap-glow-horizontal_4s_linear_infinite]"></div>
           </div>
-          <!-- Phase 2 -->
-          <div
-            class="glass-card p-8 rounded-xl relative z-10 border-white/5 hover:border-primary/40 transition-colors group"
-          >
-            <div
-              class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform"
-            >
-              <span class="material-symbols-outlined" data-icon="terminal"
-                >terminal</span
-              >
+
+          <div class="grid grid-cols-4 grid-rows-2 gap-x-6 relative z-10">
+            
+            <!-- Phase 1 (Top) -->
+            <div class="col-start-1 row-start-1 flex flex-col justify-end pb-12 relative group">
+              <!-- Card -->
+              <div class="glass-card w-full p-6 rounded-3xl relative transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(147,51,234,0.4)] hover:border-primary/40 bg-black/40 backdrop-blur-2xl reveal-up">
+                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-[#0e0e13] border-b border-r border-white/5 rotate-45 group-hover:border-primary/40 transition-colors duration-500 z-[-1]"></div>
+                <span class="text-primary font-bold text-[10px] uppercase tracking-[0.3em] mb-2 block">Phase 01</span>
+                <h4 class="font-bold text-xl mb-3 text-white group-hover:text-primary-fixed transition-colors">Discussion</h4>
+                <p class="text-on-surface-variant text-sm leading-relaxed">Berdiskusi mendalam untuk memahami akar masalah bisnis Anda.</p>
+              </div>
+              
+              <!-- Node -->
+              <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-black border-4 border-[#0e0e13] flex items-center justify-center z-20 group-hover:shadow-[0_0_30px_rgba(147,51,234,0.4)] group-hover:scale-110 group-hover:border-primary/20 transition-all duration-500">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 flex items-center justify-center border border-primary/30 shadow-[inset_0_0_10px_rgba(147,51,234,0.2)]">
+                  <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">forum</span>
+                </div>
+              </div>
             </div>
-            <div
-              class="text-primary font-bold text-sm mb-2 uppercase tracking-tighter"
-            >
-              Phase 2
+
+            <!-- Phase 2 (Bottom) -->
+            <div class="col-start-2 row-start-2 flex flex-col justify-start pt-12 relative group">
+              <!-- Node -->
+              <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-black border-4 border-[#0e0e13] flex items-center justify-center z-20 group-hover:shadow-[0_0_30px_rgba(147,51,234,0.4)] group-hover:scale-110 group-hover:border-primary/20 transition-all duration-500">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 flex items-center justify-center border border-primary/30 shadow-[inset_0_0_10px_rgba(147,51,234,0.2)]">
+                  <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">terminal</span>
+                </div>
+              </div>
+              
+              <!-- Card -->
+              <div class="glass-card w-full p-6 rounded-3xl relative transition-all duration-500 hover:translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(147,51,234,0.4)] hover:border-primary/40 bg-black/40 backdrop-blur-2xl reveal-up" style="transition-delay: 0.1s">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-[#0e0e13] border-t border-l border-white/5 rotate-45 group-hover:border-primary/40 transition-colors duration-500 z-[-1]"></div>
+                <span class="text-primary font-bold text-[10px] uppercase tracking-[0.3em] mb-2 block">Phase 02</span>
+                <h4 class="font-bold text-xl mb-3 text-white group-hover:text-primary-fixed transition-colors">Developing</h4>
+                <p class="text-on-surface-variant text-sm leading-relaxed">Engineering presisi untuk solusi Web & Mobile Development.</p>
+              </div>
             </div>
-            <h4 class="font-bold text-xl mb-4 text-white">Developing</h4>
-            <p class="text-on-surface-variant text-sm">
-              Proses engineering presisi untuk membangun solusi berbasis Web
-              Development &amp; Mobile Development.
-            </p>
-          </div>
-          <!-- Phase 3 -->
-          <div
-            class="glass-card p-8 rounded-xl relative z-10 border-white/5 hover:border-primary/40 transition-colors group"
-          >
-            <div
-              class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform"
-            >
-              <span class="material-symbols-outlined" data-icon="package_2"
-                >package_2</span
-              >
+
+            <!-- Phase 3 (Top) -->
+            <div class="col-start-3 row-start-1 flex flex-col justify-end pb-12 relative group">
+              <!-- Card -->
+              <div class="glass-card w-full p-6 rounded-3xl relative transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(147,51,234,0.4)] hover:border-primary/40 bg-black/40 backdrop-blur-2xl reveal-up" style="transition-delay: 0.2s">
+                <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-[#0e0e13] border-b border-r border-white/5 rotate-45 group-hover:border-primary/40 transition-colors duration-500 z-[-1]"></div>
+                <span class="text-primary font-bold text-[10px] uppercase tracking-[0.3em] mb-2 block">Phase 03</span>
+                <h4 class="font-bold text-xl mb-3 text-white group-hover:text-primary-fixed transition-colors">Deliver</h4>
+                <p class="text-on-surface-variant text-sm leading-relaxed">Menyerahkan produk digital yang stabil, siap pakai, dan tepat waktu.</p>
+              </div>
+              
+              <!-- Node -->
+              <div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-black border-4 border-[#0e0e13] flex items-center justify-center z-20 group-hover:shadow-[0_0_30px_rgba(147,51,234,0.4)] group-hover:scale-110 group-hover:border-primary/20 transition-all duration-500">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 flex items-center justify-center border border-primary/30 shadow-[inset_0_0_10px_rgba(147,51,234,0.2)]">
+                  <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">package_2</span>
+                </div>
+              </div>
             </div>
-            <div
-              class="text-primary font-bold text-sm mb-2 uppercase tracking-tighter"
-            >
-              Phase 3
+
+            <!-- Phase 4 (Bottom) -->
+            <div class="col-start-4 row-start-2 flex flex-col justify-start pt-12 relative group">
+              <!-- Node -->
+              <div class="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-black border-4 border-[#0e0e13] flex items-center justify-center z-20 group-hover:shadow-[0_0_30px_rgba(147,51,234,0.4)] group-hover:scale-110 group-hover:border-primary/20 transition-all duration-500">
+                <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 flex items-center justify-center border border-primary/30 shadow-[inset_0_0_10px_rgba(147,51,234,0.2)]">
+                  <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">autorenew</span>
+                </div>
+              </div>
+              
+              <!-- Card -->
+              <div class="glass-card w-full p-6 rounded-3xl relative transition-all duration-500 hover:translate-y-2 hover:shadow-[0_10px_30px_-15px_rgba(147,51,234,0.4)] hover:border-primary/40 bg-black/40 backdrop-blur-2xl reveal-up" style="transition-delay: 0.3s">
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 w-6 h-6 bg-[#0e0e13] border-t border-l border-white/5 rotate-45 group-hover:border-primary/40 transition-colors duration-500 z-[-1]"></div>
+                <span class="text-primary font-bold text-[10px] uppercase tracking-[0.3em] mb-2 block">Phase 04</span>
+                <h4 class="font-bold text-xl mb-3 text-white group-hover:text-primary-fixed transition-colors">Repeat</h4>
+                <p class="text-on-surface-variant text-sm leading-relaxed">Dukungan berkelanjutan, maintenance, dan scaling sistem dengan AI Automation.</p>
+              </div>
             </div>
-            <h4 class="font-bold text-xl mb-4 text-white">Deliver</h4>
-            <p class="text-on-surface-variant text-sm">
-              Menyerahkan produk digital yang stabil, siap pakai, dan tepat
-              waktu.
-            </p>
-          </div>
-          <!-- Phase 4 -->
-          <div
-            class="glass-card p-8 rounded-xl relative z-10 border-white/5 hover:border-primary/40 transition-colors group"
-          >
-            <div
-              class="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-6 text-primary group-hover:scale-110 transition-transform"
-            >
-              <span class="material-symbols-outlined" data-icon="autorenew"
-                >autorenew</span
-              >
-            </div>
-            <div
-              class="text-primary font-bold text-sm mb-2 uppercase tracking-tighter"
-            >
-              Phase 4
-            </div>
-            <h4 class="font-bold text-xl mb-4 text-white">Repeat</h4>
-            <p class="text-on-surface-variant text-sm">
-              Dukungan berkelanjutan, pemeliharaan (maintenance), dan scaling
-              sistem dengan AI Automation.
-            </p>
+
           </div>
         </div>
+
+        <!-- Mobile Timeline (Vertical) -->
+        <div class="lg:hidden relative">
+          <!-- The Glowing Vertical Line -->
+          <div class="absolute top-0 left-8 w-[2px] h-[200%] bg-white/10 z-0">
+             <!-- Animated glow -->
+             <div class="absolute top-0 left-0 w-full h-[50vh] bg-gradient-to-b from-transparent via-primary to-transparent animate-[roadmap-glow-vertical_5s_linear_infinite]"></div>
+          </div>
+
+          <div class="space-y-12 relative z-10">
+            <!-- Mobile Phase 1 -->
+            <div class="flex gap-6 group reveal-up">
+              <div class="relative shrink-0">
+                <div class="w-16 h-16 rounded-full bg-black border-4 border-[#0e0e13] flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(147,51,234,0.4)] group-hover:scale-110 group-hover:border-primary/20 transition-all duration-500">
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 flex items-center justify-center border border-primary/30 shadow-[inset_0_0_10px_rgba(147,51,234,0.2)]">
+                    <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">forum</span>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-3xl w-full border border-white/5 bg-black/40 backdrop-blur-2xl transition-all duration-500 hover:border-primary/40 hover:shadow-[0_10px_30px_-15px_rgba(147,51,234,0.4)]">
+                <span class="text-primary font-bold text-[10px] uppercase tracking-[0.3em] mb-2 block">Phase 01</span>
+                <h4 class="font-bold text-xl mb-3 text-white group-hover:text-primary-fixed transition-colors">Discussion</h4>
+                <p class="text-on-surface-variant text-sm leading-relaxed">Berdiskusi mendalam untuk memahami akar masalah bisnis Anda.</p>
+              </div>
+            </div>
+
+            <!-- Mobile Phase 2 -->
+            <div class="flex gap-6 group reveal-up" style="transition-delay: 0.1s">
+              <div class="relative shrink-0">
+                <div class="w-16 h-16 rounded-full bg-black border-4 border-[#0e0e13] flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(147,51,234,0.4)] group-hover:scale-110 group-hover:border-primary/20 transition-all duration-500">
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 flex items-center justify-center border border-primary/30 shadow-[inset_0_0_10px_rgba(147,51,234,0.2)]">
+                    <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">terminal</span>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-3xl w-full border border-white/5 bg-black/40 backdrop-blur-2xl transition-all duration-500 hover:border-primary/40 hover:shadow-[0_10px_30px_-15px_rgba(147,51,234,0.4)]">
+                <span class="text-primary font-bold text-[10px] uppercase tracking-[0.3em] mb-2 block">Phase 02</span>
+                <h4 class="font-bold text-xl mb-3 text-white group-hover:text-primary-fixed transition-colors">Developing</h4>
+                <p class="text-on-surface-variant text-sm leading-relaxed">Engineering presisi untuk solusi Web & Mobile Development.</p>
+              </div>
+            </div>
+
+            <!-- Mobile Phase 3 -->
+            <div class="flex gap-6 group reveal-up" style="transition-delay: 0.2s">
+              <div class="relative shrink-0">
+                <div class="w-16 h-16 rounded-full bg-black border-4 border-[#0e0e13] flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(147,51,234,0.4)] group-hover:scale-110 group-hover:border-primary/20 transition-all duration-500">
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 flex items-center justify-center border border-primary/30 shadow-[inset_0_0_10px_rgba(147,51,234,0.2)]">
+                    <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">package_2</span>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-3xl w-full border border-white/5 bg-black/40 backdrop-blur-2xl transition-all duration-500 hover:border-primary/40 hover:shadow-[0_10px_30px_-15px_rgba(147,51,234,0.4)]">
+                <span class="text-primary font-bold text-[10px] uppercase tracking-[0.3em] mb-2 block">Phase 03</span>
+                <h4 class="font-bold text-xl mb-3 text-white group-hover:text-primary-fixed transition-colors">Deliver</h4>
+                <p class="text-on-surface-variant text-sm leading-relaxed">Menyerahkan produk digital yang stabil, siap pakai, dan tepat waktu.</p>
+              </div>
+            </div>
+
+            <!-- Mobile Phase 4 -->
+            <div class="flex gap-6 group reveal-up" style="transition-delay: 0.3s">
+              <div class="relative shrink-0">
+                <div class="w-16 h-16 rounded-full bg-black border-4 border-[#0e0e13] flex items-center justify-center group-hover:shadow-[0_0_20px_rgba(147,51,234,0.4)] group-hover:scale-110 group-hover:border-primary/20 transition-all duration-500">
+                  <div class="w-12 h-12 rounded-full bg-gradient-to-br from-primary/30 to-primary/5 flex items-center justify-center border border-primary/30 shadow-[inset_0_0_10px_rgba(147,51,234,0.2)]">
+                    <span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">autorenew</span>
+                  </div>
+                </div>
+              </div>
+              <div class="glass-card p-6 rounded-3xl w-full border border-white/5 bg-black/40 backdrop-blur-2xl transition-all duration-500 hover:border-primary/40 hover:shadow-[0_10px_30px_-15px_rgba(147,51,234,0.4)]">
+                <span class="text-primary font-bold text-[10px] uppercase tracking-[0.3em] mb-2 block">Phase 04</span>
+                <h4 class="font-bold text-xl mb-3 text-white group-hover:text-primary-fixed transition-colors">Repeat</h4>
+                <p class="text-on-surface-variant text-sm leading-relaxed">Dukungan berkelanjutan, maintenance, dan scaling sistem dengan AI Automation.</p>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+
       </div>
     </section>
     <div class="section-divider"></div>
     <!-- Revised Case Studies Section: Grid Layout -->
-    <section class="py-section-padding px-gutter bg-black" id="case-studies">
+    <section class="py-section-padding px-gutter " id="case-studies">
       <div class="max-w-container-max mx-auto">
         <div
           class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4"
@@ -546,440 +666,53 @@
               class="text-primary font-label-sm text-label-sm uppercase tracking-widest mb-4 block"
               >Portofolio</span
             >
-            <h2 class="font-h2 text-h2">Case Studies</h2>
+            <h2 class="font-h2 text-h2 reveal-up">Case Studies</h2>
           </div>
           <p class="text-on-surface-variant max-w-sm">
             Hasil nyata dari kolaborasi strategis kami dengan berbagai sektor
             bisnis.
           </p>
         </div>
-        <div
-          class="marquee-container relative space-y-12 flex flex-col items-center"
-        >
+        <div class="marquee-container relative space-y-6 flex flex-col items-center">
           <!-- Row 1: Moves LEFT -->
-          <div class="w-full relative overflow-hidden mask-fade-edges py-4">
-            <div class="flex animate-marquee-left space-x-8 w-max items-center">
-              <div
-                class="case-study-card glass-card rounded-[24px] overflow-hidden transition-all duration-500 group w-80 shrink-0"
-              >
-                <div class="h-48 overflow-hidden">
-                  <img
-                    alt="PKG Digital"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw"
-                  />
-                </div>
-                <div class="p-6">
-                  <h4 class="font-bold text-xl mb-1 text-white">PKG Digital</h4>
-                  <p class="text-on-surface-variant text-sm mb-4">
-                    Logistics &amp; Distribution System
-                  </p>
-                  <div
-                    class="flex items-center space-x-3 border-t border-white/10 pt-4"
-                  >
-                    <span class="text-primary font-h1 text-2xl">80%</span>
-                    <span
-                      class="text-[10px] font-label-sm leading-tight text-on-surface-variant uppercase tracking-wider"
-                      >Time<br />Efficiency</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <div
-                class="case-study-card glass-card rounded-[24px] overflow-hidden transition-all duration-500 group w-80 shrink-0"
-              >
-                <div class="h-48 overflow-hidden">
-                  <img
-                    alt="Village Profile"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw"
-                  />
-                </div>
-                <div class="p-6">
-                  <h4 class="font-bold text-xl mb-1 text-white">
-                    Village Profile
-                  </h4>
-                  <p class="text-on-surface-variant text-sm mb-4">
-                    Public Service Digitalization
-                  </p>
-                  <div
-                    class="flex items-center space-x-3 border-t border-white/10 pt-4"
-                  >
-                    <span class="text-primary font-h1 text-2xl">2x</span>
-                    <span
-                      class="text-[10px] font-label-sm leading-tight text-on-surface-variant uppercase tracking-wider"
-                      >Faster<br />Response</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <!-- Duplicates for loop -->
-              <div
-                class="case-study-card glass-card rounded-[24px] overflow-hidden transition-all duration-500 group w-80 shrink-0"
-              >
-                <div class="h-48 overflow-hidden">
-                  <img
-                    alt="PKG Digital"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw"
-                  />
-                </div>
-                <div class="p-6">
-                  <h4 class="font-bold text-xl mb-1 text-white">PKG Digital</h4>
-                  <p class="text-on-surface-variant text-sm mb-4">
-                    Logistics &amp; Distribution System
-                  </p>
-                  <div
-                    class="flex items-center space-x-3 border-t border-white/10 pt-4"
-                  >
-                    <span class="text-primary font-h1 text-2xl">80%</span>
-                    <span
-                      class="text-[10px] font-label-sm leading-tight text-on-surface-variant uppercase tracking-wider"
-                      >Time<br />Efficiency</span
-                    >
-                  </div>
-                </div>
-              </div>
+          <div class="w-full relative overflow-hidden mask-fade-edges py-2">
+            <div class="flex animate-marquee-left space-x-6 w-max items-center">
+              <!-- Half 1 -->
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 4" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <!-- Half 2 -->
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 4" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
             </div>
           </div>
           <!-- Row 2: Moves RIGHT -->
-          <div class="w-full relative overflow-hidden mask-fade-edges py-4">
-            <div
-              class="flex animate-marquee-right space-x-8 w-max items-center"
-            >
-              <div
-                class="case-study-card glass-card rounded-[24px] overflow-hidden transition-all duration-500 group w-80 shrink-0"
-              >
-                <div class="h-48 overflow-hidden">
-                  <img
-                    alt="Interactive Learning"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw"
-                  />
-                </div>
-                <div class="p-6">
-                  <h4 class="font-bold text-xl mb-1 text-white">
-                    Interactive Learning
-                  </h4>
-                  <p class="text-on-surface-variant text-sm mb-4">
-                    Education Tech Platform
-                  </p>
-                  <div
-                    class="flex items-center space-x-3 border-t border-white/10 pt-4"
-                  >
-                    <span class="text-primary font-h1 text-2xl">15k</span>
-                    <span
-                      class="text-[10px] font-label-sm leading-tight text-on-surface-variant uppercase tracking-wider"
-                      >Active<br />Students</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <div
-                class="case-study-card glass-card rounded-[24px] overflow-hidden transition-all duration-500 group w-80 shrink-0"
-              >
-                <div class="h-48 overflow-hidden">
-                  <img
-                    alt="PKG Digital"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw"
-                  />
-                </div>
-                <div class="p-6">
-                  <h4 class="font-bold text-xl mb-1 text-white">PKG Digital</h4>
-                  <p class="text-on-surface-variant text-sm mb-4">
-                    Logistics &amp; Distribution System
-                  </p>
-                  <div
-                    class="flex items-center space-x-3 border-t border-white/10 pt-4"
-                  >
-                    <span class="text-primary font-h1 text-2xl">80%</span>
-                    <span
-                      class="text-[10px] font-label-sm leading-tight text-on-surface-variant uppercase tracking-wider"
-                      >Time<br />Efficiency</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <!-- Duplicates for loop -->
-              <div
-                class="case-study-card glass-card rounded-[24px] overflow-hidden transition-all duration-500 group w-80 shrink-0"
-              >
-                <div class="h-48 overflow-hidden">
-                  <img
-                    alt="Interactive Learning"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw"
-                  />
-                </div>
-                <div class="p-6">
-                  <h4 class="font-bold text-xl mb-1 text-white">
-                    Interactive Learning
-                  </h4>
-                  <p class="text-on-surface-variant text-sm mb-4">
-                    Education Tech Platform
-                  </p>
-                  <div
-                    class="flex items-center space-x-3 border-t border-white/10 pt-4"
-                  >
-                    <span class="text-primary font-h1 text-2xl">15k</span>
-                    <span
-                      class="text-[10px] font-label-sm leading-tight text-on-surface-variant uppercase tracking-wider"
-                      >Active<br />Students</span
-                    >
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- Row 3: Moves LEFT -->
-          <div class="w-full relative overflow-hidden mask-fade-edges py-4">
-            <div class="flex animate-marquee-left space-x-8 w-max items-center">
-              <div
-                class="case-study-card glass-card rounded-[24px] overflow-hidden transition-all duration-500 group w-80 shrink-0"
-              >
-                <div class="h-48 overflow-hidden">
-                  <img
-                    alt="Village Profile"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw"
-                  />
-                </div>
-                <div class="p-6">
-                  <h4 class="font-bold text-xl mb-1 text-white">
-                    Village Profile
-                  </h4>
-                  <p class="text-on-surface-variant text-sm mb-4">
-                    Public Service Digitalization
-                  </p>
-                  <div
-                    class="flex items-center space-x-3 border-t border-white/10 pt-4"
-                  >
-                    <span class="text-primary font-h1 text-2xl">2x</span>
-                    <span
-                      class="text-[10px] font-label-sm leading-tight text-on-surface-variant uppercase tracking-wider"
-                      >Faster<br />Response</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <div
-                class="case-study-card glass-card rounded-[24px] overflow-hidden transition-all duration-500 group w-80 shrink-0"
-              >
-                <div class="h-48 overflow-hidden">
-                  <img
-                    alt="Interactive Learning"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw"
-                  />
-                </div>
-                <div class="p-6">
-                  <h4 class="font-bold text-xl mb-1 text-white">
-                    Interactive Learning
-                  </h4>
-                  <p class="text-on-surface-variant text-sm mb-4">
-                    Education Tech Platform
-                  </p>
-                  <div
-                    class="flex items-center space-x-3 border-t border-white/10 pt-4"
-                  >
-                    <span class="text-primary font-h1 text-2xl">15k</span>
-                    <span
-                      class="text-[10px] font-label-sm leading-tight text-on-surface-variant uppercase tracking-wider"
-                      >Active<br />Students</span
-                    >
-                  </div>
-                </div>
-              </div>
-              <!-- Duplicates for loop -->
-              <div
-                class="case-study-card glass-card rounded-[24px] overflow-hidden transition-all duration-500 group w-80 shrink-0"
-              >
-                <div class="h-48 overflow-hidden">
-                  <img
-                    alt="Village Profile"
-                    class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw"
-                  />
-                </div>
-                <div class="p-6">
-                  <h4 class="font-bold text-xl mb-1 text-white">
-                    Village Profile
-                  </h4>
-                  <p class="text-on-surface-variant text-sm mb-4">
-                    Public Service Digitalization
-                  </p>
-                  <div
-                    class="flex items-center space-x-3 border-t border-white/10 pt-4"
-                  >
-                    <span class="text-primary font-h1 text-2xl">2x</span>
-                    <span
-                      class="text-[10px] font-label-sm leading-tight text-on-surface-variant uppercase tracking-wider"
-                      >Faster<br />Response</span
-                    >
-                  </div>
-                </div>
-              </div>
+          <div class="w-full relative overflow-hidden mask-fade-edges py-2">
+            <div class="flex animate-marquee-right space-x-6 w-max items-center">
+              <!-- Half 1 -->
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 4" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <!-- Half 2 -->
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 1" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 2" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 3" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
+              <div class="glass-card rounded-[16px] overflow-hidden transition-all duration-500 group w-72 h-40 shrink-0"><img alt="Case Study 4" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkN5Vh3Qlw0tLrvg7_J_Sp_-3kqBCC1h2tHTp8TggA1s7DV8crT6umwYXJSlZJtIa-Omf9SQ40yRxn3rmlqx113LDMbHF_PrtFmsJn15TBE8IfbvpVsfxlWOG0MrBDH3mKwHR2JG8P9p_YuNUbNOWwi8bWiuKLfxI0m_Yxz68suZmFGr7fe0DhBzT6Dqc24yWxGTEm4uXub4WHW6K5gqyyTf1p9746KcbMkESYOdR5yU0vsrMKB3OqNaG7zRGD2ctAP2WlpI440Xw" /></div>
             </div>
           </div>
         </div>
       </div>
     </section>
-    <div class="section-divider"></div>
-    <!-- Tech Stack Marquee Section: Repaired -->
-    <section
-      class="py-section-padding px-gutter overflow-hidden bg-black"
-      id="tech-stack"
-    >
-      <div class="max-w-container-max mx-auto text-center mb-16">
-        <h2 class="font-h2 text-h2">Konsep Visual Layout</h2>
-        <p class="text-on-surface-variant mt-4">
-          Pemanfaatan arsitektur teknologi terdepan untuk efisiensi bisnis Anda.
-        </p>
-      </div>
-      <div
-        class="marquee-container relative space-y-8 flex flex-col items-center"
-      >
-        <!-- Row 1: Backend/DevOps (Moves LEFT) -->
-        <div class="w-full relative overflow-hidden mask-fade-edges py-2">
-          <div class="flex animate-marquee-left space-x-6 w-max items-center">
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <img
-                alt="Node.js"
-                class="w-6 h-6 object-contain"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0AnVs9LFhjxGvDWwdSaiTkaD3MKPyevez6fSwKYdLV0YSXFFiwSq48BDQ01x5hF24t2DAIyGRNOBvf8DNJK5BNhCEXN7m3yAdPZFDYGvyMkKxDc9GxQeF88fTiqeLeeItRwvDQ1DdTfFS45YsyG0qaMJns2ttel6h7YyUpI4VkdbfKiWTVJu6dpWnzmro2io-ngOFp18RX8EMZNPjjnhAmBqkfcGssTlq2TmsCSibWE8hImmbaiHYCZe1z1lHO8F6TBDrsM_7Sg"
-              />
-              <span class="font-bold text-sm text-white">Node.js</span>
-            </div>
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <img
-                alt="Laravel"
-                class="w-6 h-6 object-contain"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2GqhY0O9dsBb5HVo-Va0LgHyJ9cBcTPuHkT_L768MGVoXsFngJDSEuwvoqWB-fEjNDCflLXjhLKZW59oyuT8uDssqxPR7XSzUi0usjIgiNvVCUPC1Dz5PLkWVDYjmxKu8u-RPjqMK7K7ZhaHyWExpjp725VchSnqbbxA41BpdjPjnjM6jD4JLSvshsVQt4-5RX25PUECB_8nYX54JWdW_facncpU5dllWUq2p4dOnPCn4P_9dyjZncPaL6MqA2-qLYS7-gcYFlw"
-              />
-              <span class="font-bold text-sm text-white">Laravel</span>
-            </div>
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <span
-                class="material-symbols-outlined text-primary"
-                data-icon="database"
-                >database</span
-              >
-              <span class="font-bold text-sm text-white">PostgreSQL</span>
-            </div>
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <span
-                class="material-symbols-outlined text-primary"
-                data-icon="cloud"
-                >cloud</span
-              >
-              <span class="font-bold text-sm text-white">AWS</span>
-            </div>
-            <!-- Duplicate for seamless loop -->
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <img
-                alt="Node.js"
-                class="w-6 h-6 object-contain"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0AnVs9LFhjxGvDWwdSaiTkaD3MKPyevez6fSwKYdLV0YSXFFiwSq48BDQ01x5hF24t2DAIyGRNOBvf8DNJK5BNhCEXN7m3yAdPZFDYGvyMkKxDc9GxQeF88fTiqeLeeItRwvDQ1DdTfFS45YsyG0qaMJns2ttel6h7YyUpI4VkdbfKiWTVJu6dpWnzmro2io-ngOFp18RX8EMZNPjjnhAmBqkfcGssTlq2TmsCSibWE8hImmbaiHYCZe1z1lHO8F6TBDrsM_7Sg"
-              />
-              <span class="font-bold text-sm text-white">Node.js</span>
-            </div>
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <img
-                alt="Laravel"
-                class="w-6 h-6 object-contain"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2GqhY0O9dsBb5HVo-Va0LgHyJ9cBcTPuHkT_L768MGVoXsFngJDSEuwvoqWB-fEjNDCflLXjhLKZW59oyuT8uDssqxPR7XSzUi0usjIgiNvVCUPC1Dz5PLkWVDYjmxKu8u-RPjqMK7K7ZhaHyWExpjp725VchSnqbbxA41BpdjPjnjM6jD4JLSvshsVQt4-5RX25PUECB_8nYX54JWdW_facncpU5dllWUq2p4dOnPCn4P_9dyjZncPaL6MqA2-qLYS7-gcYFlw"
-              />
-              <span class="font-bold text-sm text-white">Laravel</span>
-            </div>
-          </div>
-        </div>
-        <!-- Row 2: Frontend/Tools (Moves RIGHT) -->
-        <div class="w-full relative overflow-hidden mask-fade-edges py-2">
-          <div class="flex animate-marquee-right space-x-6 w-max items-center">
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <span
-                class="material-symbols-outlined text-primary"
-                data-icon="web"
-                >web</span
-              >
-              <span class="font-bold text-sm text-white">Next.js</span>
-            </div>
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <span
-                class="material-symbols-outlined text-primary"
-                data-icon="smartphone"
-                >smartphone</span
-              >
-              <span class="font-bold text-sm text-white">React Native</span>
-            </div>
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <span
-                class="material-symbols-outlined text-primary"
-                data-icon="css"
-                >css</span
-              >
-              <span class="font-bold text-sm text-white">Tailwind CSS</span>
-            </div>
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <span
-                class="material-symbols-outlined text-primary"
-                data-icon="smart_toy"
-                >smart_toy</span
-              >
-              <span class="font-bold text-sm text-white">AI Automation</span>
-            </div>
-            <!-- Duplicate -->
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <span
-                class="material-symbols-outlined text-primary"
-                data-icon="web"
-                >web</span
-              >
-              <span class="font-bold text-sm text-white">Next.js</span>
-            </div>
-            <div
-              class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full"
-            >
-              <span
-                class="material-symbols-outlined text-primary"
-                data-icon="smartphone"
-                >smartphone</span
-              >
-              <span class="font-bold text-sm text-white">React Native</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <div class="section-divider"></div>
+        <div class="section-divider"></div>
     <!-- Behind The Scenes -->
-    <section class="py-section-padding px-gutter bg-black" id="behind-the-code">
+    <section class="py-section-padding px-gutter " id="behind-the-code">
       <div class="max-w-container-max mx-auto">
         <div class="text-center mb-16">
-          <h2 class="font-h2 text-h2 mb-4">
+          <h2 class="font-h2 text-h2 mb-4 reveal-up">
             Behind the
             <span class="font-h1-accent italic text-primary">Code</span>
           </h2>
@@ -1010,20 +743,6 @@
                   Backend Engineer
                 </p>
               </div>
-              <div class="flex flex-wrap gap-2 justify-center md:justify-start">
-                <span
-                  class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[12px] font-bold"
-                  >Node.js</span
-                >
-                <span
-                  class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[12px] font-bold"
-                  >PostgreSQL</span
-                >
-                <span
-                  class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[12px] font-bold"
-                  >Laravel</span
-                >
-              </div>
             </div>
           </div>
           <div
@@ -1047,30 +766,305 @@
                   Frontend Engineer
                 </p>
               </div>
-              <div class="flex flex-wrap gap-2 justify-center md:justify-start">
-                <span
-                  class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[12px] font-bold"
-                  >React</span
-                >
-                <span
-                  class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[12px] font-bold"
-                  >Next.js</span
-                >
-                <span
-                  class="bg-primary/10 text-primary px-3 py-1 rounded-full text-[12px] font-bold"
-                  >Tailwind CSS</span
-                >
-              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
     <div class="section-divider"></div>
+<div class="section-divider"></div>
+    <!-- Tech Stack Marquee Section: Repaired -->
+        <section class="py-section-padding px-gutter overflow-hidden " id="tech-stack">
+      <div class="marquee-container relative space-y-8 flex flex-col items-center">
+        <!-- Row 1: Backend/DevOps (Moves LEFT) -->
+        <div class="w-full relative overflow-hidden mask-fade-edges py-2">
+          <div class="flex animate-marquee-left space-x-6 w-max items-center">
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Node.js" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0AnVs9LFhjxGvDWwdSaiTkaD3MKPyevez6fSwKYdLV0YSXFFiwSq48BDQ01x5hF24t2DAIyGRNOBvf8DNJK5BNhCEXN7m3yAdPZFDYGvyMkKxDc9GxQeF88fTiqeLeeItRwvDQ1DdTfFS45YsyG0qaMJns2ttel6h7YyUpI4VkdbfKiWTVJu6dpWnzmro2io-ngOFp18RX8EMZNPjjnhAmBqkfcGssTlq2TmsCSibWE8hImmbaiHYCZe1z1lHO8F6TBDrsM_7Sg" />
+              <span class="font-bold text-sm text-white">Node.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Laravel" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2GqhY0O9dsBb5HVo-Va0LgHyJ9cBcTPuHkT_L768MGVoXsFngJDSEuwvoqWB-fEjNDCflLXjhLKZW59oyuT8uDssqxPR7XSzUi0usjIgiNvVCUPC1Dz5PLkWVDYjmxKu8u-RPjqMK7K7ZhaHyWExpjp725VchSnqbbxA41BpdjPjnjM6jD4JLSvshsVQt4-5RX25PUECB_8nYX54JWdW_facncpU5dllWUq2p4dOnPCn4P_9dyjZncPaL6MqA2-qLYS7-gcYFlw" />
+              <span class="font-bold text-sm text-white">Laravel</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+              <span class="font-bold text-sm text-white">PostgreSQL</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="cloud">cloud</span>
+              <span class="font-bold text-sm text-white">AWS</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Node.js" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0AnVs9LFhjxGvDWwdSaiTkaD3MKPyevez6fSwKYdLV0YSXFFiwSq48BDQ01x5hF24t2DAIyGRNOBvf8DNJK5BNhCEXN7m3yAdPZFDYGvyMkKxDc9GxQeF88fTiqeLeeItRwvDQ1DdTfFS45YsyG0qaMJns2ttel6h7YyUpI4VkdbfKiWTVJu6dpWnzmro2io-ngOFp18RX8EMZNPjjnhAmBqkfcGssTlq2TmsCSibWE8hImmbaiHYCZe1z1lHO8F6TBDrsM_7Sg" />
+              <span class="font-bold text-sm text-white">Node.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Laravel" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2GqhY0O9dsBb5HVo-Va0LgHyJ9cBcTPuHkT_L768MGVoXsFngJDSEuwvoqWB-fEjNDCflLXjhLKZW59oyuT8uDssqxPR7XSzUi0usjIgiNvVCUPC1Dz5PLkWVDYjmxKu8u-RPjqMK7K7ZhaHyWExpjp725VchSnqbbxA41BpdjPjnjM6jD4JLSvshsVQt4-5RX25PUECB_8nYX54JWdW_facncpU5dllWUq2p4dOnPCn4P_9dyjZncPaL6MqA2-qLYS7-gcYFlw" />
+              <span class="font-bold text-sm text-white">Laravel</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+              <span class="font-bold text-sm text-white">PostgreSQL</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="cloud">cloud</span>
+              <span class="font-bold text-sm text-white">AWS</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Node.js" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0AnVs9LFhjxGvDWwdSaiTkaD3MKPyevez6fSwKYdLV0YSXFFiwSq48BDQ01x5hF24t2DAIyGRNOBvf8DNJK5BNhCEXN7m3yAdPZFDYGvyMkKxDc9GxQeF88fTiqeLeeItRwvDQ1DdTfFS45YsyG0qaMJns2ttel6h7YyUpI4VkdbfKiWTVJu6dpWnzmro2io-ngOFp18RX8EMZNPjjnhAmBqkfcGssTlq2TmsCSibWE8hImmbaiHYCZe1z1lHO8F6TBDrsM_7Sg" />
+              <span class="font-bold text-sm text-white">Node.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Laravel" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2GqhY0O9dsBb5HVo-Va0LgHyJ9cBcTPuHkT_L768MGVoXsFngJDSEuwvoqWB-fEjNDCflLXjhLKZW59oyuT8uDssqxPR7XSzUi0usjIgiNvVCUPC1Dz5PLkWVDYjmxKu8u-RPjqMK7K7ZhaHyWExpjp725VchSnqbbxA41BpdjPjnjM6jD4JLSvshsVQt4-5RX25PUECB_8nYX54JWdW_facncpU5dllWUq2p4dOnPCn4P_9dyjZncPaL6MqA2-qLYS7-gcYFlw" />
+              <span class="font-bold text-sm text-white">Laravel</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+              <span class="font-bold text-sm text-white">PostgreSQL</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="cloud">cloud</span>
+              <span class="font-bold text-sm text-white">AWS</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Node.js" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0AnVs9LFhjxGvDWwdSaiTkaD3MKPyevez6fSwKYdLV0YSXFFiwSq48BDQ01x5hF24t2DAIyGRNOBvf8DNJK5BNhCEXN7m3yAdPZFDYGvyMkKxDc9GxQeF88fTiqeLeeItRwvDQ1DdTfFS45YsyG0qaMJns2ttel6h7YyUpI4VkdbfKiWTVJu6dpWnzmro2io-ngOFp18RX8EMZNPjjnhAmBqkfcGssTlq2TmsCSibWE8hImmbaiHYCZe1z1lHO8F6TBDrsM_7Sg" />
+              <span class="font-bold text-sm text-white">Node.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Laravel" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2GqhY0O9dsBb5HVo-Va0LgHyJ9cBcTPuHkT_L768MGVoXsFngJDSEuwvoqWB-fEjNDCflLXjhLKZW59oyuT8uDssqxPR7XSzUi0usjIgiNvVCUPC1Dz5PLkWVDYjmxKu8u-RPjqMK7K7ZhaHyWExpjp725VchSnqbbxA41BpdjPjnjM6jD4JLSvshsVQt4-5RX25PUECB_8nYX54JWdW_facncpU5dllWUq2p4dOnPCn4P_9dyjZncPaL6MqA2-qLYS7-gcYFlw" />
+              <span class="font-bold text-sm text-white">Laravel</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+              <span class="font-bold text-sm text-white">PostgreSQL</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="cloud">cloud</span>
+              <span class="font-bold text-sm text-white">AWS</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Node.js" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0AnVs9LFhjxGvDWwdSaiTkaD3MKPyevez6fSwKYdLV0YSXFFiwSq48BDQ01x5hF24t2DAIyGRNOBvf8DNJK5BNhCEXN7m3yAdPZFDYGvyMkKxDc9GxQeF88fTiqeLeeItRwvDQ1DdTfFS45YsyG0qaMJns2ttel6h7YyUpI4VkdbfKiWTVJu6dpWnzmro2io-ngOFp18RX8EMZNPjjnhAmBqkfcGssTlq2TmsCSibWE8hImmbaiHYCZe1z1lHO8F6TBDrsM_7Sg" />
+              <span class="font-bold text-sm text-white">Node.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Laravel" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2GqhY0O9dsBb5HVo-Va0LgHyJ9cBcTPuHkT_L768MGVoXsFngJDSEuwvoqWB-fEjNDCflLXjhLKZW59oyuT8uDssqxPR7XSzUi0usjIgiNvVCUPC1Dz5PLkWVDYjmxKu8u-RPjqMK7K7ZhaHyWExpjp725VchSnqbbxA41BpdjPjnjM6jD4JLSvshsVQt4-5RX25PUECB_8nYX54JWdW_facncpU5dllWUq2p4dOnPCn4P_9dyjZncPaL6MqA2-qLYS7-gcYFlw" />
+              <span class="font-bold text-sm text-white">Laravel</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+              <span class="font-bold text-sm text-white">PostgreSQL</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="cloud">cloud</span>
+              <span class="font-bold text-sm text-white">AWS</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Node.js" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0AnVs9LFhjxGvDWwdSaiTkaD3MKPyevez6fSwKYdLV0YSXFFiwSq48BDQ01x5hF24t2DAIyGRNOBvf8DNJK5BNhCEXN7m3yAdPZFDYGvyMkKxDc9GxQeF88fTiqeLeeItRwvDQ1DdTfFS45YsyG0qaMJns2ttel6h7YyUpI4VkdbfKiWTVJu6dpWnzmro2io-ngOFp18RX8EMZNPjjnhAmBqkfcGssTlq2TmsCSibWE8hImmbaiHYCZe1z1lHO8F6TBDrsM_7Sg" />
+              <span class="font-bold text-sm text-white">Node.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Laravel" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2GqhY0O9dsBb5HVo-Va0LgHyJ9cBcTPuHkT_L768MGVoXsFngJDSEuwvoqWB-fEjNDCflLXjhLKZW59oyuT8uDssqxPR7XSzUi0usjIgiNvVCUPC1Dz5PLkWVDYjmxKu8u-RPjqMK7K7ZhaHyWExpjp725VchSnqbbxA41BpdjPjnjM6jD4JLSvshsVQt4-5RX25PUECB_8nYX54JWdW_facncpU5dllWUq2p4dOnPCn4P_9dyjZncPaL6MqA2-qLYS7-gcYFlw" />
+              <span class="font-bold text-sm text-white">Laravel</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+              <span class="font-bold text-sm text-white">PostgreSQL</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="cloud">cloud</span>
+              <span class="font-bold text-sm text-white">AWS</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Node.js" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0AnVs9LFhjxGvDWwdSaiTkaD3MKPyevez6fSwKYdLV0YSXFFiwSq48BDQ01x5hF24t2DAIyGRNOBvf8DNJK5BNhCEXN7m3yAdPZFDYGvyMkKxDc9GxQeF88fTiqeLeeItRwvDQ1DdTfFS45YsyG0qaMJns2ttel6h7YyUpI4VkdbfKiWTVJu6dpWnzmro2io-ngOFp18RX8EMZNPjjnhAmBqkfcGssTlq2TmsCSibWE8hImmbaiHYCZe1z1lHO8F6TBDrsM_7Sg" />
+              <span class="font-bold text-sm text-white">Node.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Laravel" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2GqhY0O9dsBb5HVo-Va0LgHyJ9cBcTPuHkT_L768MGVoXsFngJDSEuwvoqWB-fEjNDCflLXjhLKZW59oyuT8uDssqxPR7XSzUi0usjIgiNvVCUPC1Dz5PLkWVDYjmxKu8u-RPjqMK7K7ZhaHyWExpjp725VchSnqbbxA41BpdjPjnjM6jD4JLSvshsVQt4-5RX25PUECB_8nYX54JWdW_facncpU5dllWUq2p4dOnPCn4P_9dyjZncPaL6MqA2-qLYS7-gcYFlw" />
+              <span class="font-bold text-sm text-white">Laravel</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+              <span class="font-bold text-sm text-white">PostgreSQL</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="cloud">cloud</span>
+              <span class="font-bold text-sm text-white">AWS</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Node.js" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDD0AnVs9LFhjxGvDWwdSaiTkaD3MKPyevez6fSwKYdLV0YSXFFiwSq48BDQ01x5hF24t2DAIyGRNOBvf8DNJK5BNhCEXN7m3yAdPZFDYGvyMkKxDc9GxQeF88fTiqeLeeItRwvDQ1DdTfFS45YsyG0qaMJns2ttel6h7YyUpI4VkdbfKiWTVJu6dpWnzmro2io-ngOFp18RX8EMZNPjjnhAmBqkfcGssTlq2TmsCSibWE8hImmbaiHYCZe1z1lHO8F6TBDrsM_7Sg" />
+              <span class="font-bold text-sm text-white">Node.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <img alt="Laravel" class="w-6 h-6 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn2GqhY0O9dsBb5HVo-Va0LgHyJ9cBcTPuHkT_L768MGVoXsFngJDSEuwvoqWB-fEjNDCflLXjhLKZW59oyuT8uDssqxPR7XSzUi0usjIgiNvVCUPC1Dz5PLkWVDYjmxKu8u-RPjqMK7K7ZhaHyWExpjp725VchSnqbbxA41BpdjPjnjM6jD4JLSvshsVQt4-5RX25PUECB_8nYX54JWdW_facncpU5dllWUq2p4dOnPCn4P_9dyjZncPaL6MqA2-qLYS7-gcYFlw" />
+              <span class="font-bold text-sm text-white">Laravel</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+              <span class="font-bold text-sm text-white">PostgreSQL</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="cloud">cloud</span>
+              <span class="font-bold text-sm text-white">AWS</span>
+            </div>
+          </div>
+        </div>
+        <!-- Row 2: Frontend/Tools (Moves RIGHT) -->
+        <div class="w-full relative overflow-hidden mask-fade-edges py-2">
+          <div class="flex animate-marquee-right space-x-6 w-max items-center">
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="web">web</span>
+              <span class="font-bold text-sm text-white">Next.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+              <span class="font-bold text-sm text-white">React Native</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="css">css</span>
+              <span class="font-bold text-sm text-white">Tailwind CSS</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+              <span class="font-bold text-sm text-white">AI Automation</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="web">web</span>
+              <span class="font-bold text-sm text-white">Next.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+              <span class="font-bold text-sm text-white">React Native</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="css">css</span>
+              <span class="font-bold text-sm text-white">Tailwind CSS</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+              <span class="font-bold text-sm text-white">AI Automation</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="web">web</span>
+              <span class="font-bold text-sm text-white">Next.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+              <span class="font-bold text-sm text-white">React Native</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="css">css</span>
+              <span class="font-bold text-sm text-white">Tailwind CSS</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+              <span class="font-bold text-sm text-white">AI Automation</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="web">web</span>
+              <span class="font-bold text-sm text-white">Next.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+              <span class="font-bold text-sm text-white">React Native</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="css">css</span>
+              <span class="font-bold text-sm text-white">Tailwind CSS</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+              <span class="font-bold text-sm text-white">AI Automation</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="web">web</span>
+              <span class="font-bold text-sm text-white">Next.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+              <span class="font-bold text-sm text-white">React Native</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="css">css</span>
+              <span class="font-bold text-sm text-white">Tailwind CSS</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+              <span class="font-bold text-sm text-white">AI Automation</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="web">web</span>
+              <span class="font-bold text-sm text-white">Next.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+              <span class="font-bold text-sm text-white">React Native</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="css">css</span>
+              <span class="font-bold text-sm text-white">Tailwind CSS</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+              <span class="font-bold text-sm text-white">AI Automation</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="web">web</span>
+              <span class="font-bold text-sm text-white">Next.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+              <span class="font-bold text-sm text-white">React Native</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="css">css</span>
+              <span class="font-bold text-sm text-white">Tailwind CSS</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+              <span class="font-bold text-sm text-white">AI Automation</span>
+            </div>
+
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="web">web</span>
+              <span class="font-bold text-sm text-white">Next.js</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smartphone">smartphone</span>
+              <span class="font-bold text-sm text-white">React Native</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="css">css</span>
+              <span class="font-bold text-sm text-white">Tailwind CSS</span>
+            </div>
+            <div class="tech-pill flex items-center space-x-3 px-8 py-4 rounded-full">
+              <span class="material-symbols-outlined text-primary" data-icon="smart_toy">smart_toy</span>
+              <span class="font-bold text-sm text-white">AI Automation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- FAQ Section -->
-    <section class="py-section-padding px-gutter bg-black" id="faq">
+    <section class="py-section-padding px-gutter " id="faq">
       <div class="max-w-2xl mx-auto">
-        <h2 class="font-h2 text-h2 text-center mb-12">
+        <h2 class="font-h2 text-h2 text-center mb-12 reveal-up">
           Frequently Asked Questions
         </h2>
         <div class="space-y-4">
@@ -1125,7 +1119,7 @@
     </section>
     <div class="section-divider"></div>
     <!-- Contact Section -->
-    <section class="py-section-padding px-gutter bg-black">
+    <section class="py-section-padding px-gutter " id="contact">
       <div
         class="max-w-container-max mx-auto glass-card p-8 md:p-16 rounded-[40px] relative overflow-hidden"
       >
@@ -1134,7 +1128,7 @@
         ></div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10">
           <div>
-            <h2 class="font-h2 text-h2 mb-6">Mulai Transformasi Bisnis Anda</h2>
+            <h2 class="font-h2 text-h2 mb-6 reveal-up">Mulai Transformasi Bisnis Anda</h2>
             <p class="text-body-lg text-on-surface-variant mb-8">
               Isi formulir singkat di bawah untuk mendapatkan sesi diagnosis
               gratis dengan tim ahli kami.
@@ -1146,7 +1140,7 @@
                   data-icon="mail"
                   >mail</span
                 >
-                <span>hello@liberaltech.id</span>
+                <span>libera.code@gmail.com</span>
               </div>
               <div class="flex items-center space-x-4">
                 <span
@@ -1154,11 +1148,11 @@
                   data-icon="call"
                   >call</span
                 >
-                <span>+62 812-3456-7890</span>
+                <span>085334887415</span>
               </div>
             </div>
           </div>
-          <form class="space-y-8">
+          <form class="space-y-8 reveal-up" style="transition-delay: 0.2s">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div class="relative">
                 <input
@@ -1228,7 +1222,7 @@
           <a
             class="font-h1 text-body-lg font-bold text-on-surface block mb-6"
             href="#"
-            >Liberal Tech</a
+            >Libera Labs</a
           >
           <p class="text-on-surface-variant font-body-md text-body-md">
             Precision engineering for business excellence. Kami membantu owner
@@ -1271,12 +1265,12 @@
           <h5 class="text-primary font-bold mb-6">Ikuti Kami</h5>
           <div class="flex space-x-4">
             <a
-              class="w-10 h-10 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors"
-              href="#"
+              class="px-4 py-2 rounded-full border border-white/10 flex items-center justify-center hover:bg-white/5 transition-colors space-x-2"
+              href="https://instagram.com/libera.labs"
+              target="_blank"
             >
-              <span class="material-symbols-outlined text-sm" data-icon="share"
-                >share</span
-              >
+              <span class="material-symbols-outlined text-sm">alternate_email</span>
+              <span class="font-bold text-sm">libera.labs</span>
             </a>
           </div>
         </div>
@@ -1285,7 +1279,7 @@
         class="max-w-container-max mx-auto px-gutter mt-section-padding pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4"
       >
         <p class="text-on-surface-variant text-body-md font-body-md">
-          © 2024 Liberal Tech. All rights reserved.
+          © 2024 Libera Labs. All rights reserved.
         </p>
         <div
           class="flex space-x-8 text-on-surface-variant text-body-md font-body-md"
@@ -1315,24 +1309,24 @@
         }
       }
 
-      const observerOptions = { threshold: 0.1 };
+      const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
       const observer = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("opacity-100", "translate-y-0");
-            entry.target.classList.remove("opacity-0", "translate-y-10");
+            // Add slight delay based on index if multiple elements appear at once
+            entry.target.classList.add("revealed");
+            observer.unobserve(entry.target); // Only animate once
           }
         });
       }, observerOptions);
 
-      document.querySelectorAll(".glass-card").forEach((card) => {
-        card.classList.add(
-          "transition-all",
-          "duration-700",
-          "opacity-0",
-          "translate-y-10",
-        );
-        observer.observe(card);
+      // Select all elements that should animate on scroll
+      document.querySelectorAll(".reveal-up, .reveal-left, .reveal-right, .reveal-scale, .glass-card").forEach((el, index) => {
+        // Ensure glass-cards also use the reveal-up style if they don't have a specific one
+        if(el.classList.contains('glass-card') && !el.classList.contains('reveal-up') && !el.classList.contains('reveal-left') && !el.classList.contains('reveal-right') && !el.classList.contains('reveal-scale')){
+            el.classList.add("reveal-up");
+        }
+        observer.observe(el);
       });
     </script>
   </body>
